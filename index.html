@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#153b3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>VetFormulary — Small Animal Clinical Reference</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="disease-data.js" defer></script>
+<script src="clinic-data.js" defer></script>
+<script src="clinic.js" defer></script>
+<script src="app.js" defer></script>
+<script src="pwa.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="VetFormulary home"><span class="brand-mark">V<span>+</span></span><span>VetFormulary<small>Clinical reference</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#home" data-page="home"><span class="nav-icon">⌂</span> Overview</a>
+      <a href="#calculator" data-page="calculator"><span class="nav-icon">⊞</span> Dose calculator</a>
+      <a href="#clinic" data-page="clinic"><span class="nav-icon">✚</span> Clinic medicines</a>
+      <a href="#drugs" data-page="drugs"><span class="nav-icon">✚</span> Drug formulary</a>
+      <a href="#compare" data-page="compare"><span class="nav-icon">⇄</span> Compare drugs</a>
+      <a href="#diseases" data-page="diseases"><span class="nav-icon">▤</span> All disease guides</a>
+      <a href="#parasites" data-page="parasites"><span class="nav-icon">✳</span> Parasites</a>
+      <a href="#infections" data-page="infections"><span class="nav-icon">◈</span> Infectious diseases</a>
+      <a href="#saved" data-page="saved"><span class="nav-icon">☆</span> Saved references</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#sources" data-page="sources"><span class="nav-icon">↗</span> Sources & notes</a>
+      <div class="workspace-note"><span class="status-dot"></span><span>Small animal edition<small>Dogs & cats · Study reference</small></span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button id="menuToggle" aria-label="Toggle menu" class="menu-toggle">☰</button>
+      <span class="breadcrumb" id="breadcrumb">Overview</span>
+      <div class="global-search-wrap"><div class="global-search"><span aria-hidden="true">⌕</span><input id="globalSearch" autocomplete="off" placeholder="Search drugs, parasites, diseases…" aria-label="Search all references"><kbd>/</kbd></div><div id="searchResults" class="search-results" hidden></div></div>
+      <button id="installApp" class="btn small primary" hidden>Install app</button>
+      <span class="species-top">DOG <span>·</span> CAT</span>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer class="footer">VetFormulary · Educational clinical reference, not a prescribing system. Verify current local product information and obtain veterinary review.</footer>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
